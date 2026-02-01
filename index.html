@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aronix Bot</title>
+<style>
+/* ==== Reset & Body ==== */
+* {margin:0;padding:0;box-sizing:border-box;font-family:'Arial',sans-serif;}
+body {background-color:#000;color:#FFD700;overflow-x:hidden;position:relative;}
+a {color:#FFD700;text-decoration:none;}
+header {display:flex;justify-content:center;align-items:center;padding:20px 50px;position:fixed;width:100%;background:rgba(0,0,0,0.85);z-index:100;}
+.logo {font-size:2rem;font-weight:bold;}
+
+/* ==== Hero ==== */
+.hero {display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;text-align:center;position:relative;padding-top:50px;}
+#bot-desc {margin-top:20px;font-size:1.2rem;max-width:800px;}
+
+/* ==== Categories Buttons ==== */
+.categories {margin-top:30px;text-align:center;}
+.categories h2 {font-size:1.8rem;margin-bottom:15px;}
+.categories button {background:black;border:2px solid #FFD700;color:#FFD700;margin:5px;padding:10px 20px;font-weight:bold;cursor:pointer;position:relative;overflow:hidden;transition:all 0.3s ease;}
+.categories button::before {content:'';position:absolute;left:-50%;top:0;width:200%;height:100%;background:linear-gradient(90deg,transparent,#FFD700,transparent);}
+.categories button:hover::before {animation:fireHover 1s infinite;}
+@keyframes fireHover {0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+
+/* ==== Features Buttons ==== */
+.features-container {display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-top:30px;}
+.feature-btn {
+  background: radial-gradient(circle at 20% 20%, #FFD700, #FFA500, #000);
+  border: 2px solid #FFD700;
+  padding: 15px 25px;
+  color: #fff;
+  font-weight:bold;
+  border-radius:10px;
+  position:relative;
+  overflow:hidden;
+  min-width:150px;
+  text-align:center;
+  cursor:default;
+  box-shadow: 0 0 20px rgba(255,215,0,0.6);
+  animation: spaceGlow 3s infinite alternate;
+}
+@keyframes spaceGlow {
+  0% {box-shadow: 0 0 10px rgba(255,215,0,0.4);}
+  100% {box-shadow: 0 0 25px rgba(255,215,0,1);}
+}
+
+/* Space particles inside feature buttons */
+.feature-btn::after {
+  content:'';
+  position:absolute;
+  top:0;left:0;width:100%;height:100%;
+  background:radial-gradient(circle,#fff 1px,transparent 1px);
+  background-size:10px 10px;
+  opacity:0.2;
+  animation: moveStars 5s linear infinite;
+}
+@keyframes moveStars {0%{background-position:0 0;}100%{background-position:50px 50px;}}
+
+/* ==== Sections ==== */
+.content-section {padding:100px 50px;}
+.content-section h2 {font-size:2rem;margin-bottom:20px;}
+
+/* ==== Fire Sparkles ==== */
+#fire-sparkles {position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:50;}
+.sparkle {position:absolute;width:5px;height:5px;background:yellow;border-radius:50%;opacity:0.7;}
+
+/* ==== Click Fire ==== */
+.click-fire {position:absolute;width:50px;height:50px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#FFD700,transparent);opacity:1;}
+
+/* ==== Smooth Scroll ==== */
+html {scroll-behavior:smooth;}
+</style>
+</head>
+<body>
+
+<div id="fire-sparkles"></div>
+
+<header>
+<div class="logo">ARONIX</div>
+</header>
+
+<main>
+<section class="hero">
+<h1 id="bot-title">Welcome to Aronix</h1>
+<p id="bot-desc"></p>
+
+<div class="categories">
+<h2>Categories 🌿</h2>
+<button class="nav-btn" data-target="features">Features</button>
+<button class="nav-btn" data-target="developers">Developers</button>
+<button class="nav-btn" data-target="support">Support</button>
+<button class="nav-btn" data-target="youtube">YouTube</button>
+</div>
+</section>
+
+<section id="features" class="content-section">
+<h2>Features</h2>
+<div class="features-container">
+  <div class="feature-btn">Antinuke</div>
+  <div class="feature-btn">Moderation</div>
+  <div class="feature-btn">Automod</div>
+  <div class="feature-btn">Advanced Loggings</div>
+  <div class="feature-btn">Utility & Server Utility</div>
+  <div class="feature-btn">Autoresponder</div>
+  <div class="feature-btn">Verification</div>
+  <div class="feature-btn">Voice</div>
+  <div class="feature-btn">Custom Roles</div>
+  <div class="feature-btn">Welcomer</div>
+  <div class="feature-btn">Sticky Messages</div>
+  <div class="feature-btn">Ticket</div>
+  <div class="feature-btn">Giveaway</div>
+</div>
+</section>
+
+<section id="developers" class="content-section">
+<h2>Developers</h2>
+<ul>
+<li>Arish (Lead Developer)</li>
+<li>Rex (Website Developer)</li>
+</ul>
+</section>
+
+<section id="support" class="content-section">
+<h2>Support</h2>
+<a href="https://discord.gg/PBTfECvS8X" target="_blank">Join our Support Server</a>
+</section>
+
+<section id="youtube" class="content-section">
+<h2>YouTube</h2>
+<a href="https://www.youtube.com/@Arzen_XDev" target="_blank">Visit our Channel</a>
+</section>
+</main>
+
+<script>
+// ==== Auto-typing Description ====
+const desc="Aronix is an advanced Discord bot with Antinuke, Moderation, Automod, Advanced Loggings, Utility, Autoresponder, Verification, Voice, Custom Roles, Welcomer, Sticky Messages, Ticket, and Giveaway systems!";
+const descElem=document.getElementById("bot-desc");let index=0;
+function typeDesc(){if(index<desc.length){descElem.innerHTML+=desc.charAt(index);index++;setTimeout(typeDesc,30);}}
+typeDesc();
+
+// ==== Fire Sparkles ====
+const sparklesContainer=document.getElementById("fire-sparkles");
+function createSparkle(){
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=Math.random()*window.innerWidth+"px";
+    s.style.top="-10px";
+    s.style.opacity=Math.random();
+    sparklesContainer.appendChild(s);
+    let fall=setInterval(()=>{s.style.top=parseFloat(s.style.top)+2+"px";if(parseFloat(s.style.top)>window.innerHeight){s.remove();clearInterval(fall);}},20);
+}
+setInterval(()=>{for(let i=0;i<2;i++){createSparkle();}},250);
+
+// ==== Navigation Scroll ====
+document.querySelectorAll(".nav-btn").forEach(btn=>{
+    btn.addEventListener("click",()=>{document.getElementById(btn.dataset.target).scrollIntoView({behavior:"smooth"});});
+});
+
+// ==== Click Fire Effect ====
+document.body.addEventListener("click",(e)=>{
+    const fire=document.createElement("div");fire.className="click-fire";
+    fire.style.left=e.pageX-25+"px";
+    fire.style.top=e.pageY-25+"px";
+    document.body.appendChild(fire);
+    let size=50;const animate=setInterval(()=>{
+        size+=5;fire.style.width=size+"px";fire.style.height=size+"px";fire.style.opacity-=0.05;
+        if(fire.style.opacity<=0){fire.remove();clearInterval(animate);}
+    },20);
+});
+</script>
+
+</body>
+</html>
+
